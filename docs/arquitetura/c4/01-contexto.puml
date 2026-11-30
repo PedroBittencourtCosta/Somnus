@@ -1,0 +1,23 @@
+@startuml C4_Contexto_Somnus
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+!include estilo-c4model.puml
+
+
+
+title Nível 1 — Diagrama de Contexto do Sistema: Somnus
+
+Person(pesquisador, "Pesquisador", "Docente/pesquisador da UniRV (usuários is_staff do Django têm o mesmo acesso). Cria questionários, configura escalas clínicas, publica versões do TCLE, gerencia a equipe e analisa os resultados.")
+Person(assistente, "Assistente de Pesquisa", "Conduz a coleta assistida junto ao paciente, acompanha o dashboard, exporta dados e registra revogações de consentimento.")
+Person(paciente, "Paciente", "Titular dos dados. Aceita o TCLE e responde aos questionários no dispositivo da equipe (coleta assistida); recebe o comprovante de participação.")
+
+System(somnus, "Somnus", "Sistema web de pesquisa clínica: coleta de questionários validados (PSQI, DASS-21, K10, SRQ-20, ESE, AUDIT, EMSSP, IMC e escalas dinâmicas), cálculo automático de escalas, gestão de consentimento (TCLE/LGPD) e exportação de dados.")
+
+System_Ext(resend, "Resend", "Serviço externo de e-mail transacional (API).")
+
+Rel(pesquisador, somnus, "Gerencia questionários, escalas, TCLE e equipe; analisa resultados", "HTTPS", $tags="c4")
+Rel(assistente, somnus, "Conduz coletas, consulta dashboard, exporta Excel, revoga consentimentos", "HTTPS", $tags="c4")
+Rel(paciente, somnus, "Aceita o TCLE e responde questionários (coleta assistida)", "HTTPS", $tags="c4")
+Rel(somnus, resend, "Envia comprovante de participação e e-mail de redefinição de senha", "HTTPS/API", $tags="c4")
+Rel(resend, paciente, "Entrega o comprovante de participação", "E-mail", $tags="c4")
+SHOW_LEGEND()
+@enduml

@@ -1,0 +1,244 @@
+@startuml UML_Componentes_Somnus
+' =====================================================================
+' Diagrama de Componentes (UML 2.5) — Somnus
+'
+' Notação usada (ver guia Visual Paradigm "What is Component Diagram?"):
+'   [Componente]          retângulo com o ícone de componente
+'   <<subsystem>>         componente que agrupa outros componentes
+'   -up-() interface      interface FORNECIDA (lollipop / bola)
+'   --(  interface        interface REQUERIDA (socket / meia-lua)
+'   port                  ponto de interação no limite do subsistema
+'   ..>                   dependência (uso direto, sem interface formal)
+'   -->  <<delegate>>     conector de delegação da porta para o interno
+'
+' Para gerar a imagem:
+'   java -jar plantuml.jar -tsvg -o img diagrama-componentes.puml
+'   java -jar plantuml.jar -tpng -o img diagrama-componentes.puml
+' =====================================================================
+
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 12
+skinparam nodesep 45
+skinparam ranksep 55
+skinparam linetype polyline
+skinparam ArrowColor #444444
+skinparam ArrowFontColor #444444
+skinparam ArrowFontSize 11
+
+skinparam component {
+    BackgroundColor #ffffff
+    BorderColor #253786
+    BorderThickness 1.5
+    FontColor #253786
+    StereotypeFontColor #0067b1
+}
+skinparam component<<subsystem>> {
+    BackgroundColor #f4f8fc
+    BorderColor #0067b1
+    BorderThickness 2
+}
+skinparam component<<externo>> {
+    BackgroundColor #fdf3f3
+    BorderColor #c4161c
+    FontColor #c4161c
+}
+skinparam component<<biblioteca>> {
+    BackgroundColor #f2f9ec
+    BorderColor #009640
+    FontColor #065f46
+}
+skinparam interface {
+    BackgroundColor #ffffff
+    BorderColor #444444
+}
+skinparam note {
+    BackgroundColor #fffbe6
+    BorderColor #b59f3b
+}
+
+title Diagrama de Componentes (UML 2) — Somnus
+
+' ---------------------------------------------------------------------
+' Cliente
+' ---------------------------------------------------------------------
+component "Navegador Web\n(Django Templates · Bootstrap 5 · JS)" as navegador
+
+' ---------------------------------------------------------------------
+' Sistema Somnus
+' ---------------------------------------------------------------------
+component "Somnus — Aplicação Web\n(Python 3.11 · Django 5.1 · Gunicorn)" <<subsystem>> as somnus {
+
+    portin "HTTPS" as porta_http
+
+    component "Roteamento e Middleware\n(somnus/urls.py · settings.py)" as roteador
+    component "Arquivos Estáticos\n(WhiteNoise)" as estaticos
+    component "Autenticação e Sessão\n(django.contrib.auth)" as django_auth
+
+    interface "IAutenticacao" as i_auth
+
+    ' -------------------- App accounts --------------------
+    component "accounts" <<subsystem>> as app_accounts {
+        component "Contas e Equipe\n(accounts/views.py · forms.py)" as contas
+        component "Modelo Usuario\n(accounts/models.py)" as m_usuario
+    }
+
+    ' -------------------- App core --------------------
+    component "core" <<subsystem>> as app_core {
+        component "Controle de Acesso\n(core/decorators.py)" as acesso
+        component "Coleta e Comprovante\n(responder_questionario ...)" as coleta
+        component "Construtor de Questionários\ne Escalas" as construtor
+        component "Dashboard e Relatórios\n(dashboard_respostas ...)" as dashboard
+        component "Exportação Excel\n(exportar_*_excel)" as exportacao
+        component "Serviço de Resultados\n(core/services.py)" as servico
+        component "Motor de Escalas\n(core/Scaleprocessor.py)" as motor
+        component "Comando backfill_resultados\n(management command)" as backfill
+        component "Modelos core\n(Questionario, Resposta*, Escala*)" as m_core
+
+        interface "IAutorizacao" as i_autorizacao
+        interface "ICalculoResultados" as i_calculo
+        interface "IEscalaEngine" as i_engine
+        interface "IQuestionarios\nIRespostas" as i_dados_core
+    }
+
+    ' -------------------- App ethics --------------------
+    component "ethics" <<subsystem>> as app_ethics {
+        component "TCLE e Consentimento\n(ethics/views.py)" as tcle
+        component "Modelos ethics\n(TCLE, AceiteTCLE, Revogacao)" as m_ethics
+
+        interface "IConsentimento" as i_consent
+    }
+
+    component "Painel Administrativo\n(Django Admin · Jazzmin · adminsortable2)" as admin_panel
+    component "Django ORM" as orm
+
+    interface "IUsuario" as i_usuario
+    interface "IPersistencia" as i_persist
+}
+
+' ---------------------------------------------------------------------
+' Componentes externos e bibliotecas de terceiros
+' ---------------------------------------------------------------------
+component "django-encrypted-model-fields\n(AES-256)" <<biblioteca>> as cripto
+component "openpyxl" <<biblioteca>> as openpyxl
+component "django-anymail" <<biblioteca>> as anymail
+component "Resend\n(e-mail transacional)" <<externo>> as resend
+component "PostgreSQL 14\n(Docker)" <<externo>> as postgres
+
+interface "ICriptografiaCampos" as i_cripto
+interface "IPlanilhaXlsx" as i_xlsx
+interface "IEmail" as i_email
+interface "API HTTP Resend" as i_resend
+interface "SQL" as i_sql
+
+' =====================================================================
+' Conexões
+' =====================================================================
+
+' --- Cliente -> sistema (porta + delegação) ---
+interface "HTTP(S)" as i_http
+porta_http -up-() i_http
+navegador --( i_http
+porta_http --> roteador : <<delegate>>
+
+' --- Roteamento despacha para as views de cada app ---
+roteador ..> contas : rotas /accounts/
+roteador ..> acesso : rotas /questionario/
+roteador ..> tcle : rotas /tcle/
+roteador ..> admin_panel : rotas /admin/
+roteador ..> estaticos : /static/
+
+' --- Autenticação ---
+django_auth -up-() i_auth
+contas --( i_auth
+acesso --( i_auth
+tcle --( i_auth
+admin_panel --( i_auth
+
+' --- Autorização por grupo (Pesquisador / Assistente / staff) ---
+acesso -up-() i_autorizacao
+coleta --( i_autorizacao
+construtor --( i_autorizacao
+dashboard --( i_autorizacao
+exportacao --( i_autorizacao
+
+' --- Cálculo das escalas clínicas ---
+servico -up-() i_calculo
+coleta --( i_calculo
+dashboard --( i_calculo
+backfill --( i_calculo
+
+motor -up-() i_engine
+servico --( i_engine
+exportacao --( i_engine
+
+' --- Dados de domínio ---
+m_core -up-() i_dados_core
+coleta --( i_dados_core
+construtor --( i_dados_core
+dashboard --( i_dados_core
+exportacao --( i_dados_core
+servico --( i_dados_core
+tcle --( i_dados_core
+admin_panel --( i_dados_core
+
+m_ethics -up-() i_consent
+tcle --( i_consent
+coleta --( i_consent
+admin_panel --( i_consent
+
+m_usuario -up-() i_usuario
+contas --( i_usuario
+django_auth --( i_usuario
+admin_panel --( i_usuario
+
+' --- Persistência ---
+orm -up-() i_persist
+m_core --( i_persist
+m_ethics --( i_persist
+m_usuario --( i_persist
+
+postgres -up-() i_sql
+orm --( i_sql
+
+' --- Bibliotecas e serviços externos ---
+cripto -up-() i_cripto
+m_core --( i_cripto
+
+openpyxl -up-() i_xlsx
+exportacao --( i_xlsx
+
+anymail -up-() i_email
+contas --( i_email
+coleta --( i_email
+
+resend -up-() i_resend
+anymail --( i_resend
+
+' ---------------------------------------------------------------------
+' Notas
+' ---------------------------------------------------------------------
+note right of motor
+  <b>Strategy</b>: PSQI, DASS-21, K10, SRQ-20,
+  ESE, AUDIT, EMSSP e IMC.
+  <b>Interpreter</b>: DynamicResolver para
+  escalas DYNAMIC criadas no Construtor.
+end note
+
+note bottom of cripto
+  LGPD: paciente_nome e resposta_texto
+  são gravados cifrados (AES-256).
+end note
+
+legend right
+  |= Símbolo |= Significado |
+  | <&media-record> (bola) | interface fornecida |
+  | ( (meia-lua) | interface requerida |
+  | ..> | dependência |
+  | <<subsystem>> | agrupamento de componentes (app Django) |
+  | <<biblioteca>> | dependência de terceiros (pip) |
+  | <<externo>> | serviço / sistema fora da aplicação |
+endlegend
+
+@enduml

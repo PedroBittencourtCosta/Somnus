@@ -1,0 +1,31 @@
+' Estilo visual do c4model.com (Simon Brown): formas só com contorno,
+' pessoa em verde, sistema em foco em azul, sistema externo em vermelho
+' e relações tracejadas. Incluir logo após o !include do C4-PlantUML.
+
+!$AZUL = "#1168bd"
+!$VERDE = "#2e7d1f"
+!$VERMELHO = "#c4161c"
+!$CINZA = "#444444"
+!$BRANCO = "#ffffff"
+
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+
+HIDE_PERSON_SPRITE()
+SHOW_PERSON_OUTLINE()
+
+UpdateElementStyle("person", $bgColor=$BRANCO, $fontColor=$VERDE, $borderColor=$VERDE, $borderThickness="3", $legendText="pessoa")
+UpdateElementStyle("system", $bgColor=$BRANCO, $fontColor=$AZUL, $borderColor=$AZUL, $borderThickness="3", $legendText="sistema de software")
+UpdateElementStyle("external_system", $bgColor=$BRANCO, $fontColor=$VERMELHO, $borderColor=$VERMELHO, $borderThickness="3", $legendText="sistema externo")
+UpdateElementStyle("container", $bgColor=$BRANCO, $fontColor=$AZUL, $borderColor=$AZUL, $borderThickness="3", $legendText="container")
+UpdateElementStyle("component", $bgColor=$BRANCO, $fontColor=$AZUL, $borderColor=$AZUL, $borderThickness="3", $legendText="componente")
+
+UpdateBoundaryStyle($bgColor=$BRANCO, $fontColor=$AZUL, $borderColor=$AZUL, $borderStyle=SolidLine(), $borderThickness="2")
+UpdateSystemBoundaryStyle($bgColor=$BRANCO, $fontColor=$AZUL, $borderColor=$AZUL, $borderStyle=SolidLine(), $borderThickness="2", $type="Sistema de Software", $legendText="limite do sistema")
+!if %function_exists("UpdateContainerBoundaryStyle")
+UpdateContainerBoundaryStyle($bgColor=$BRANCO, $fontColor=$AZUL, $borderColor=$AZUL, $borderStyle=SolidLine(), $borderThickness="2", $type="Container", $legendText="limite do container")
+!endif
+
+' Todas as relações tracejadas, como no c4model.com
+AddRelTag("c4", $textColor=$CINZA, $lineColor=$CINZA, $lineStyle=DashedLine(), $legendText="relação")
+UpdateRelStyle($textColor=$CINZA, $lineColor=$CINZA)

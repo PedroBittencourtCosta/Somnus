@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1888" viewBox="0 0 1420 1888" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif">
+<defs><marker id="filled" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#000000"/></marker><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#000000" stroke-width="1.2"/></marker></defs>
+<rect width="1420" height="1888" fill="#FFFFFF"/>
+<rect x="12" y="12" width="1396" height="1864" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M12,12 L262,12 L262,26 L252,36 L12,36 Z" fill="#FFFFCC" stroke="#000000" stroke-width="1"/>
+<text x="20" y="29" font-size="13" text-anchor="start" font-weight="bold" font-style="normal" fill="#000000">sd Revogar Consentimento</text>
+<rect x="30" y="306" width="1130" height="166" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M30,306 L83.5,306 L83.5,318 L75.5,326 L30,326 Z" fill="#FFFFCC" stroke="#000000" stroke-width="1"/>
+<text x="36" y="320" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#000000">break</text>
+<rect x="480" y="566" width="660" height="106" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M480,566 L518.5,566 L518.5,578 L510.5,586 L480,586 Z" fill="#FFFFCC" stroke="#000000" stroke-width="1"/>
+<text x="486" y="580" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#000000">opt</text>
+<rect x="480" y="1430" width="660" height="242" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M480,1430 L556.0,1430 L556.0,1442 L548.0,1450 L480,1450 Z" fill="#FFFFCC" stroke="#000000" stroke-width="1"/>
+<text x="486" y="1444" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#000000">critical</text>
+<rect x="30" y="1162" width="1130" height="660" fill="none" stroke="#000000" stroke-width="1"/>
+<path d="M30,1162 L68.5,1162 L68.5,1174 L60.5,1182 L30,1182 Z" fill="#FFFFCC" stroke="#000000" stroke-width="1"/>
+<text x="36" y="1176" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#000000">alt</text>
+<line x1="30" y1="1328" x2="1160" y2="1328" stroke="#000000" stroke-width="1" stroke-dasharray="8,5"/>
+<path d="M1180,996 L1383,996 L1395,1008 L1395,1085 L1180,1085 Z" fill="#FFFFCC" stroke="#000000" stroke-width="1"/>
+<path d="M1383,996 L1383,1008 L1395,1008" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="1188" y="1014" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">Mesma verificação de</text>
+<text x="1188" y="1029" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">permissão da busca (GET);</text>
+<text x="1188" y="1044" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">sem permissão, o fluxo é</text>
+<text x="1188" y="1059" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">interrompido como no</text>
+<text x="1188" y="1074" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">fragmento break acima.</text>
+<line x1="1180" y1="1040.5" x2="690" y2="1044" stroke="#000000" stroke-width="1" stroke-dasharray="4,3"/>
+<path d="M1180,1438 L1383,1438 L1395,1450 L1395,1572 L1180,1572 Z" fill="#FFFFCC" stroke="#000000" stroke-width="1"/>
+<path d="M1383,1438 L1383,1450 L1395,1450" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="1188" y="1456" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">create(...) grava só o mínimo</text>
+<text x="1188" y="1471" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">para auditoria: codigo_paciente,</text>
+<text x="1188" y="1486" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">questionario_titulo, tcle_versao,</text>
+<text x="1188" y="1501" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">data_coleta e revogado_por.</text>
+<text x="1188" y="1516" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000"></text>
+<text x="1188" y="1531" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">delete() remove em cascata:</text>
+<text x="1188" y="1546" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">RespostaPergunta, ResultadoEscala</text>
+<text x="1188" y="1561" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000">e AceiteTCLE (on_delete=CASCADE).</text>
+<line x1="1180" y1="1505.0" x2="1078" y2="1596" stroke="#000000" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="110" y1="132" x2="110" y2="1854" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="390" y1="132" x2="390" y2="1854" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="640" y1="132" x2="640" y2="1854" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="1060" y1="132" x2="1060" y2="1854" stroke="#000000" stroke-width="1" stroke-dasharray="6,4"/>
+<rect x="1054.0" y="498" width="12" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="1054.0" y="608" width="12" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="1054.0" y="698" width="12" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="634.0" y="216" width="12" height="564" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="1054.0" y="1094" width="12" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="1054.0" y="1362" width="12" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="1054.0" y="1472" width="12" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="1054.0" y="1548" width="12" height="104" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="634.0" y="996" width="12" height="842" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="384.0" y="178" width="12" height="1664" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="104.0" y="170" width="12" height="1676" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="640.0" y="272" width="12" height="20" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="640.0" y="366" width="12" height="20" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="390.0" y="916" width="12" height="20" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="640.0" y="1052" width="12" height="20" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="640.0" y="1222" width="12" height="20" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="1060.0" y="1604" width="12" height="20" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<rect x="640.0" y="1716" width="12" height="20" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+<line x1="116.0" y1="180" x2="384.0" y2="180" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="250.0" y="174" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">1: buscarColeta(codigo)</text>
+<line x1="396.0" y1="218" x2="634.0" y2="218" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="515.0" y="212" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">2: GET /tcle/revogacao/?codigo=codigo</text>
+<polyline points="646.0,256 684.0,256 684.0,272 652.0,272" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="654.0" y="250" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">3: _pode_acessar_tcle(user)</text>
+<polyline points="646.0,350 684.0,350 684.0,366 652.0,366" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="654.0" y="344" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">4: messages.error("Acesso restrito à equipe de pesquisa.")</text>
+<line x1="634.0" y1="410" x2="396.0" y2="410" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="515.0" y="404" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">HTTP 302 redirect('home')</text>
+<line x1="384.0" y1="448" x2="116.0" y2="448" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="250.0" y="442" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">exibir página inicial com o erro</text>
+<text x="91.5" y="320" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">[usuário não é Pesquisador, Assistente nem Staff]</text>
+<line x1="646.0" y1="500" x2="1054.0" y2="500" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="850.0" y="494" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">5: RespostaQuestionario.filter(codigo_paciente=codigo)</text>
+<line x1="1054.0" y1="538" x2="646.0" y2="538" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="850.0" y="532" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">resposta | None</text>
+<line x1="646.0" y1="610" x2="1054.0" y2="610" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="850.0" y="604" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">6: AceiteTCLE.filter(resposta_questionario=resposta)</text>
+<line x1="1054.0" y1="648" x2="646.0" y2="648" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="850.0" y="642" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">aceite | None</text>
+<text x="526.5" y="580" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">[resposta encontrada]</text>
+<line x1="646.0" y1="700" x2="1054.0" y2="700" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="850.0" y="694" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">7: RevogacaoConsentimento (histórico paginado)</text>
+<line x1="1054.0" y1="738" x2="646.0" y2="738" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="850.0" y="732" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">revogacoes</text>
+<line x1="634.0" y1="776" x2="396.0" y2="776" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="515.0" y="770" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">render(template, resposta, aceite)</text>
+<line x1="384.0" y1="814" x2="116.0" y2="814" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="250.0" y="808" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">exibir resumo da coleta</text>
+<line x1="116.0" y1="862" x2="384.0" y2="862" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="250.0" y="856" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">8: revogarEExcluirDados()</text>
+<polyline points="396.0,900 434.0,900 434.0,916 402.0,916" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="404.0" y="894" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">9: exibirModalConfirmacao()</text>
+<line x1="116.0" y1="960" x2="384.0" y2="960" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="250.0" y="954" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">10: confirmarRevogacao()</text>
+<line x1="396.0" y1="998" x2="634.0" y2="998" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="515.0" y="992" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">11: POST /tcle/revogacao/ (codigo)</text>
+<polyline points="646.0,1036 684.0,1036 684.0,1052 652.0,1052" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="654.0" y="1030" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">12: _pode_acessar_tcle(user)</text>
+<line x1="646.0" y1="1096" x2="1054.0" y2="1096" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="850.0" y="1090" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">13: RespostaQuestionario.filter(codigo_paciente=codigo)</text>
+<line x1="1054.0" y1="1134" x2="646.0" y2="1134" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="850.0" y="1128" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">resposta | None</text>
+<polyline points="646.0,1206 684.0,1206 684.0,1222 652.0,1222" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="654.0" y="1200" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">14: messages.error("Nenhuma coleta encontrada...")</text>
+<line x1="634.0" y1="1266" x2="396.0" y2="1266" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="515.0" y="1260" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">HTTP 302 redirect('revogar_consentimento')</text>
+<line x1="384.0" y1="1304" x2="116.0" y2="1304" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="250.0" y="1298" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">exibir mensagem de erro</text>
+<line x1="646.0" y1="1364" x2="1054.0" y2="1364" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="850.0" y="1358" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">15: AceiteTCLE.filter(resposta_questionario=resposta)</text>
+<line x1="1054.0" y1="1402" x2="646.0" y2="1402" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="850.0" y="1396" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">aceite | None</text>
+<line x1="646.0" y1="1474" x2="1054.0" y2="1474" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="850.0" y="1468" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">16: RevogacaoConsentimento.objects.create(...)</text>
+<line x1="1054.0" y1="1512" x2="646.0" y2="1512" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="850.0" y="1506" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">registro de auditoria</text>
+<line x1="646.0" y1="1550" x2="1054.0" y2="1550" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="850.0" y="1544" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">17: resposta.delete()</text>
+<polyline points="1066.0,1588 1104.0,1588 1104.0,1604 1072.0,1604" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="1074.0" y="1582" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">18: excluirEmCascata()</text>
+<line x1="1054.0" y1="1648" x2="646.0" y2="1648" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="850.0" y="1642" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"></text>
+<text x="564.0" y="1444" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">[transaction.atomic()]</text>
+<polyline points="646.0,1700 684.0,1700 684.0,1716 652.0,1716" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#filled)"/>
+<text x="654.0" y="1694" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">19: messages.success("Consentimento revogado...")</text>
+<line x1="634.0" y1="1760" x2="396.0" y2="1760" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="515.0" y="1754" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">HTTP 302 redirect('revogar_consentimento')</text>
+<line x1="384.0" y1="1798" x2="116.0" y2="1798" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#open)"/>
+<text x="250.0" y="1792" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">exibir confirmação da exclusão</text>
+<text x="76.5" y="1176" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">[resposta is None]  — código não encontrado</text>
+<text x="38" y="1344" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#000000" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">[else]  — coleta encontrada</text>
+<circle cx="110" cy="58" r="8" fill="#FFFFCC" stroke="#000000" stroke-width="1.2"/>
+<path d="M110,66 L110,88 M96,74 L124,74 M110,88 L99,104 M110,88 L121,104" fill="none" stroke="#000000" stroke-width="1.2"/>
+<text x="110" y="122" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#000000">Pesquisador / Assistente</text>
+<path d="M361,61 L361,95 M361,78 L373,78" fill="none" stroke="#000000" stroke-width="1.2"/>
+<circle cx="394" cy="78" r="17" fill="#FFFFCC" stroke="#000000" stroke-width="1.2"/>
+<text x="390" y="112" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#000000">:TelaRevogacao</text>
+<text x="390" y="126" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000">(revogar_consentimento.html)</text>
+<circle cx="640" cy="78" r="17" fill="#FFFFCC" stroke="#000000" stroke-width="1.2"/>
+<path d="M642,61 L649,55 M642,61 L649,67" fill="none" stroke="#000000" stroke-width="1.2"/>
+<text x="640" y="112" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#000000">:revogar_consentimento</text>
+<text x="640" y="126" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000">(ethics/views.py)</text>
+<circle cx="1060" cy="78" r="17" fill="#FFFFCC" stroke="#000000" stroke-width="1.2"/>
+<line x1="1043" y1="95" x2="1077" y2="95" stroke="#000000" stroke-width="1.2"/>
+<text x="1060" y="112" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#000000">:Banco de Dados</text>
+<text x="1060" y="126" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#000000">(PostgreSQL)</text>
+</svg>

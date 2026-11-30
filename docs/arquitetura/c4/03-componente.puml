@@ -1,0 +1,76 @@
+@startuml C4_Componente_Somnus
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+!include estilo-c4model.puml
+
+title Nível 3 — Diagrama de Componentes: Aplicação Web (Django)
+
+System_Ext(resend, "Resend", "Serviço de e-mail transacional.")
+
+System_Boundary(somnus, "Somnus") {
+
+    Container(navegador, "Interface Web", "Django Templates, Bootstrap 5, JS", $sprite="&browser{scale=2.5}", $descr="Telas da equipe e do paciente.")
+
+    Container_Boundary(webapp, "Aplicação Web [Python 3.11 · Django 5.1 · Gunicorn]") {
+
+        ' --- Transversal: aplicado antes das views ---
+        Component(acesso, "Controle de Acesso", "core/decorators.py", "login_required, pesquisador_required e equipe_pesquisa_required. Anônimo vai ao login; sem permissão recebe 403.")
+
+        ' --- Camada de entrada (views) ---
+        Component(auth, "Autenticação e Equipe", "accounts", "Login, perfil, senha e colaboradores.")
+        Component(coleta, "Coleta Assistida e Comprovante", "core/views.py", "TCLE, formulário por seção e comprovante.")
+        Component(dashboard, "Dashboard e Relatórios", "core/views.py", "KPIs, distribuições e recálculo.")
+        Component(exportacao, "Exportação Excel", "openpyxl", "Planilhas .xlsx por questionário ou em massa.")
+        Component(questionarios, "Questionários e Escalas", "core/views.py", "Construtor visual e escalas dinâmicas.")
+        Component(tcle, "TCLE e Consentimento", "ethics", "Versões do termo e revogação.")
+        Component(admin_panel, "Painel Administrativo", "Django Admin", "CRUD de todos os modelos (staff).")
+
+        ' --- Domínio ---
+        Component(servico, "Serviço de Resultados", "core/services.py", "Calcula as escalas ativas e salva ResultadoEscala.")
+        Component(motor, "Motor de Escalas", "core/Scaleprocessor.py", "Strategy: 8 escalas nativas. Interpreter: escalas DYNAMIC.")
+
+        ' --- Dados ---
+        Component(modelos, "Modelos de Domínio", "Django ORM + django-encrypted-model-fields", "Questionários, respostas, resultados, TCLE e usuários. Cifra os dados sensíveis.")
+    }
+
+    ContainerDb(db, "Banco de Dados", "PostgreSQL 14", "Dados da pesquisa.")
+}
+
+Rel(navegador, acesso, "Envia requisições para", "HTTPS / fetch", $tags="c4")
+
+Rel(acesso, auth, "Libera (login é público)", $tags="c4")
+Rel(acesso, coleta, "Libera usuário autenticado", $tags="c4")
+Rel(acesso, dashboard, "Libera equipe de pesquisa", $tags="c4")
+Rel(acesso, exportacao, "Libera equipe de pesquisa", $tags="c4")
+Rel(acesso, questionarios, "Libera Pesquisador", $tags="c4")
+Rel(acesso, tcle, "Libera conforme o perfil", $tags="c4")
+Rel(acesso, admin_panel, "Libera staff", $tags="c4")
+
+Rel(coleta, servico, "Calcula resultados usando", $tags="c4")
+Rel(dashboard, servico, "Recalcula resultados usando", $tags="c4")
+Rel(exportacao, motor, "Calcula escalas usando", $tags="c4")
+Rel(servico, motor, "EscalaEngine.processar()", $tags="c4")
+
+Rel(auth, modelos, "Lê e grava", "ORM", $tags="c4")
+Rel(coleta, modelos, "Grava respostas e aceite do TCLE", "ORM", $tags="c4")
+Rel(dashboard, modelos, "Consulta resultados", "ORM", $tags="c4")
+Rel(exportacao, modelos, "Lê respostas", "ORM", $tags="c4")
+Rel(questionarios, modelos, "Lê e grava", "ORM", $tags="c4")
+Rel(tcle, modelos, "Lê e grava", "ORM", $tags="c4")
+Rel(admin_panel, modelos, "Lê e grava", "ORM", $tags="c4")
+Rel(servico, modelos, "Grava ResultadoEscala", "ORM", $tags="c4")
+
+Rel(modelos, db, "Lê e grava em", "SQL / psycopg2", $tags="c4")
+Rel(auth, resend, "Envia redefinição de senha usando", "django-anymail", $tags="c4")
+Rel(coleta, resend, "Envia comprovante usando", "django-anymail", $tags="c4")
+
+' Dicas de layout: componentes de entrada lado a lado
+Lay_R(auth, coleta)
+Lay_R(coleta, dashboard)
+Lay_R(dashboard, exportacao)
+Lay_R(exportacao, questionarios)
+Lay_R(questionarios, tcle)
+Lay_R(tcle, admin_panel)
+Lay_R(servico, motor)
+
+SHOW_LEGEND()
+@enduml

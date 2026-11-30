@@ -1,0 +1,100 @@
+@startuml UML_Componentes_Somnus_Visao_Geral
+' =====================================================================
+' Diagrama de Componentes (UML 2) — Somnus — VISÃO GERAL
+'
+' Nível alto de abstração: cada app Django é um único componente e só
+' aparecem as interfaces que ligam os apps entre si e com o exterior.
+' O detalhamento interno está em diagrama-componentes.puml.
+'
+' Notação:
+'   -up-() interface   interface FORNECIDA (lollipop / bola)
+'   --(    interface   interface REQUERIDA (socket / meia-lua)
+'   <<subsystem>>      componente que agrupa outros componentes
+'
+' Para gerar a imagem:
+'   java -jar plantuml.jar -tsvg -o img diagrama-componentes-visao-geral.puml
+' =====================================================================
+
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam nodesep 70
+skinparam ranksep 60
+skinparam ArrowColor #444444
+skinparam ArrowFontColor #444444
+
+skinparam component {
+    BackgroundColor #ffffff
+    BorderColor #253786
+    BorderThickness 1.5
+    FontColor #253786
+    StereotypeFontColor #0067b1
+}
+skinparam component<<subsystem>> {
+    BackgroundColor #f4f8fc
+    BorderColor #0067b1
+    BorderThickness 2
+}
+skinparam component<<externo>> {
+    BackgroundColor #fdf3f3
+    BorderColor #c4161c
+    FontColor #c4161c
+}
+skinparam interface {
+    BackgroundColor #ffffff
+    BorderColor #444444
+}
+
+title Diagrama de Componentes (UML 2) — Somnus — Visão Geral
+
+component "Navegador Web" as navegador
+
+component "Somnus — Aplicação Web (Django 5.1)" <<subsystem>> as somnus {
+    component "accounts\n\nlogin · perfil · equipe\n(Pesquisador / Assistente)" as accounts
+    component "core\n\nquestionários · coleta · escalas\ndashboard · exportação Excel" as core
+    component "ethics\n\nTCLE · aceite · revogação\ndo consentimento" as ethics
+    component "Persistência\n\nDjango ORM + campos\ncifrados (AES-256)" as persistencia
+
+    interface "IAutenticacao" as i_auth
+    interface "IConsentimento" as i_consent
+    interface "IPersistencia" as i_persist
+}
+
+component "PostgreSQL 14" <<externo>> as postgres
+component "Resend\n(via django-anymail)" <<externo>> as resend
+
+interface "HTTP(S)" as i_http
+interface "SQL" as i_sql
+interface "IEmail" as i_email
+
+' --- Cliente ---
+navegador --( i_http
+somnus -up-() i_http
+
+' --- Entre os apps ---
+accounts -up-() i_auth
+core --( i_auth
+ethics -left-( i_auth
+
+ethics -up-() i_consent
+core --( i_consent
+
+' --- Dados ---
+persistencia -up-() i_persist
+accounts --( i_persist
+core --( i_persist
+ethics --( i_persist
+
+postgres -up-() i_sql
+persistencia --( i_sql
+
+' --- E-mail (redefinição de senha e comprovante de coleta) ---
+resend -up-() i_email
+accounts --( i_email
+core --( i_email
+
+' Layout: ethics e accounts lado a lado, abaixo do core
+accounts -[hidden]right- ethics
+
+@enduml

@@ -1,0 +1,29 @@
+@startuml C4_Container_Somnus
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+!include estilo-c4model.puml
+
+
+
+title Nível 2 — Diagrama de Containers: Somnus
+
+Person(pesquisador, "Pesquisador", "Gerencia questionários, escalas, TCLE e equipe.")
+Person(assistente, "Assistente de Pesquisa", "Conduz coletas e acompanha resultados.")
+Person(paciente, "Paciente", "Titular dos dados. Aceita o TCLE e responde aos questionários.")
+
+System_Boundary(somnus, "Somnus") {
+    Container(navegador, "Interface Web", "Django Templates, Bootstrap 5, Vanilla JS, Chart.js, IMask", $sprite="&browser{scale=2.5}", $descr="Páginas renderizadas no servidor e executadas no navegador: formulário de coleta paginado, construtor visual de questionários e escalas, gráficos do dashboard e chamadas fetch/AJAX.")
+    Container(webapp, "Aplicação Web", "Python 3.11, Django 5.1, Gunicorn, WhiteNoise", $sprite="&terminal{scale=2.5}", $descr="Recebe as requisições, aplica autenticação e permissões por grupo, executa as regras de negócio, calcula as escalas clínicas, gera planilhas .xlsx e serve os arquivos estáticos.")
+    ContainerDb(db, "Banco de Dados", "PostgreSQL 14 (Docker)", "Usuários, questionários, seções, perguntas, respostas, resultados de escalas, TCLEs, aceites, revogações e sessões. Nome do paciente e respostas em texto livre cifrados com AES (django-encrypted-model-fields).")
+}
+
+System_Ext(resend, "Resend", "Serviço de e-mail transacional.")
+
+Rel(pesquisador, navegador, "Usa", "HTTPS", $tags="c4")
+Rel(assistente, navegador, "Usa", "HTTPS", $tags="c4")
+Rel(paciente, navegador, "Responde questionários em", "HTTPS", $tags="c4")
+Rel(navegador, webapp, "Envia formulários e requisições; recebe HTML", "HTTPS", $tags="c4")
+Rel(navegador, webapp, "Salva questionários/escalas e recalcula resultados", "JSON/HTTPS (fetch, CSRF)", $tags="c4")
+Rel(webapp, db, "Lê e grava dados", "Django ORM / psycopg2 (TCP 5432)", $tags="c4")
+Rel(webapp, resend, "Envia e-mails", "HTTPS/API (django-anymail)", $tags="c4")
+SHOW_LEGEND()
+@enduml
